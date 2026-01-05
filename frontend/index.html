@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Weather Dashboard</title>
+</head>
+<body>
+  <h2>Weather</h2>
+  <input id="city" placeholder="City">
+  <button onclick="getWeather()">Get</button>
+  <pre id="result"></pre>
+
+  <script>
+      function getWeather() {
+  	const city = document.getElementById('city').value;
+  	fetch('http://192.168.1.204:5000/weather?city=' + city)
+    	.then(res => res.json())
+    	.then(data => {
+     	 document.getElementById('result').innerText = JSON.stringify(data, null, 2);
+   	 })
+   	 .catch(err => {
+     	 document.getElementById('result').innerText = "Error: " + err;
+   	 });
+	}
+  </script>
+</body>
+</html>
